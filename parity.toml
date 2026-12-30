@@ -11,10 +11,15 @@ url = "https://github.com/symfony/workflow"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
+"psr/event-dispatcher" = "1.0.0"
+"symfony/deprecation-contracts" = "v3.8.1"
+"symfony/event-dispatcher" = "v8.2.1"
+"symfony/event-dispatcher-contracts" = "v3.8.1"
 "symfony/workflow" = "v8.2.2"
 
 [regenerate]
@@ -23,19 +28,179 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 8
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-30
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of symfony/workflow"
-status = "planned"
+id = "definition"
+upstream = "Definition, DefinitionBuilder add, clear, inferred places and initial places"
+status = "covered"
 core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::builder"]
+
+[[ability]]
+id = "arc"
+upstream = "Arc validation and weighted Transition inputs and outputs"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::builder"]
+
+[[ability]]
+id = "marking"
+upstream = "Marking token counts, mark, unmark and context"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::marking"]
+
+[[ability]]
+id = "store"
+upstream = "MethodMarkingStore single and multiple state"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "metadata"
+upstream = "InMemoryMetadataStore workflow, place and transition metadata"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "workflow"
+upstream = "Workflow and StateMachine initialization and apply"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "enabled"
+upstream = "can, getEnabledTransitions and getEnabledTransition"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "blockers"
+upstream = "buildTransitionBlockerList, codes, parameters and errors"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::guards"]
+
+[[ability]]
+id = "guard"
+upstream = "GuardEvent, setBlocked and custom blockers"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::guards"]
+
+[[ability]]
+id = "events"
+upstream = "Leave, transition, enter, entered, completed and announce names and context"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "filter"
+upstream = "Event allow-list, block-list and disable flags"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::guards"]
+
+[[ability]]
+id = "registry"
+upstream = "Registry addWorkflow, has, get, all and support strategies"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::registry"]
+
+[[ability]]
+id = "validate"
+upstream = "WorkflowValidator including single place and StateMachineValidator"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "graphviz"
+upstream = "GraphvizDumper metadata, styles, listeners and labels"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "stategraph"
+upstream = "StateMachineGraphvizDumper grouped edges"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "mermaid"
+upstream = "MermaidDumper directions and transition modes"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "plantuml"
+upstream = "PlantUmlDumper skins, titles and transition modes"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/parity.rs::php_scenarios"]
+
+[[ability]]
+id = "expression"
+upstream = "GuardListener expression evaluation"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::expression"]
+
+[[ability]]
+id = "audit"
+upstream = "AuditTrailListener"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-state-machine/tests/core.rs::audit"]
+
+[[ability]]
+id = "bundle"
+upstream = "WorkflowBundle, attributes, dependency injection, WorkflowTrait and Symfony console"
+status = "diverged"
+reason = "Symfony service discovery, bundle attributes and console registration require its container. Use the Laravel adapter and explicit stores."
+
+[[ability]]
+id = "debug"
+upstream = "DataCollector and TraceableWorkflow"
+status = "diverged"
+reason = "The Symfony profiler and trace collector require its debug container. Use event listeners for tracing."
+
+[[ability]]
+id = "security"
+upstream = "Security token, validator and authorization expression functions"
+status = "diverged"
+reason = "Security token, authorization and validator functions require Symfony services. Supply application variables and guards."
+
+[[ability]]
+id = "native"
+upstream = "PHP object metadata, reflective accessors and backtraces"
+status = "diverged"
+reason = "Metadata uses ordered string pairs. Stores use typed attributes instead of PHP reflection. Guard messages omit PHP caller names."
+
+[[ability]]
+id = "limits"
+upstream = "Definition size and arithmetic"
+status = "diverged"
+reason = "Definitions have finite size and arc work limits. Token counts use checked signed 64-bit arithmetic."
+
+[[ability]]
+id = "delivery"
+upstream = "Laravel dispatcher timing"
+status = "diverged"
+reason = "Laravel receives event snapshots after execution. Register synchronous guards on the workflow to block a transition."
