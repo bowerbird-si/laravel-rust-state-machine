@@ -1,0 +1,19 @@
+tagline = "Rust port of symfony/workflow for weighted workflows and single-state transitions."
+lead = "Define the states an article can enter, check who may approve it and render the rules as a diagram."
+install = "cargo add laravel-rust-state-machine@0.1"
+
+[[feature]]
+title = "Model a review process"
+text = "Require more than one approval with weighted inputs. Store a single place for simpler flows."
+
+[[feature]]
+title = "Explain a refusal"
+text = "Distinguish a missing token from a guard decision by its Symfony blocker code."
+
+[[feature]]
+title = "Follow state changes"
+text = "Observe the marking when a place is left or entered and pass context to later listeners."
+
+[[feature]]
+title = "Export diagrams"
+text = "Inspect the current marking in Graphviz, Mermaid or PlantUML."
